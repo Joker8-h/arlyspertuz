@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, Printer, X } from 'lucide-react';
+import { ArrowUpRight, Download, Printer, X } from 'lucide-react';
 import { CAREER_TIMELINE } from '@/data/experience';
 import { DEVELOPER_PROFILE } from '@/data/profile';
 
@@ -45,14 +45,22 @@ export function ResumeDrawer({ open, onClose }: ResumeDrawerProps) {
             </p>
           </div>
 
-          <div className="no-print flex items-center gap-2">
+          <div className="no-print flex flex-wrap items-center gap-2">
+            <a
+              href={DEVELOPER_PROFILE.cvUrl}
+              download="CV_Arlys_Pertuz_FullStack.pdf"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+            >
+              <Download className="h-4 w-4" strokeWidth={1.5} />
+              <span>Descargar PDF</span>
+            </a>
             <button
               type="button"
               onClick={() => window.print()}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted"
             >
               <Printer className="h-4 w-4" strokeWidth={1.5} />
-              <span>Imprimir / PDF</span>
+              <span>Imprimir</span>
             </button>
             <button
               type="button"

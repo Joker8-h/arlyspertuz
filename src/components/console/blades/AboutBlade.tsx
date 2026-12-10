@@ -2,6 +2,7 @@ import {
   ArrowRight,
   Code2,
   Database,
+  Download,
   FileText,
   Globe2,
   GraduationCap,
@@ -104,13 +105,22 @@ export function AboutBlade({ onOpenResume, onSelectBlade }: AboutBladeProps) {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-border pt-6">
+            <a
+              href={DEVELOPER_PROFILE.cvUrl}
+              download="CV_Arlys_Pertuz_FullStack.pdf"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+            >
+              <Download className="h-4 w-4" strokeWidth={1.5} />
+              <span>Descargar CV (PDF)</span>
+            </a>
+
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
-              <FileText className="h-4 w-4" strokeWidth={1.5} />
-              <span>Abrir / Imprimir Hoja de Vida (PDF)</span>
+              <FileText className="h-4 w-4 text-accent" strokeWidth={1.5} />
+              <span>Ver resumen CV</span>
             </button>
 
             <button

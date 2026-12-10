@@ -3,6 +3,7 @@ import { Command } from 'cmdk';
 import {
   ArrowUpRight,
   Copy,
+  Download,
   FileText,
   FolderGit2,
   Gamepad2,
@@ -217,6 +218,18 @@ export function CommandPalette({
               heading="Acciones"
               className="mt-2 px-2 py-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground"
             >
+              <CommandItemRow
+                icon={<Download className="h-4 w-4 text-accent" strokeWidth={1.5} />}
+                label="Descargar CV (PDF directo)"
+                hint="PDF"
+                onSelect={() => {
+                  const link = document.createElement('a');
+                  link.href = DEVELOPER_PROFILE.cvUrl;
+                  link.download = 'CV_Arlys_Pertuz_FullStack.pdf';
+                  link.click();
+                  onOpenChange(false);
+                }}
+              />
               <CommandItemRow
                 icon={<FileText className="h-4 w-4" strokeWidth={1.5} />}
                 label="Abrir Hoja de Vida / CV"

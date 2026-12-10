@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CommandPalette } from '@/components/command/CommandPalette';
 import { AchievementToast } from '@/components/console/AchievementToast';
@@ -29,7 +29,54 @@ import type { PaletteId } from '@/lib/palettes';
 import { playConsoleSound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 
-const BOOT_SESSION_KEY = 'arlysos-booted';
+interface RouteState {
+  blade: ConsoleBladeId;
+  expandedProjectId: string | null;
+}
+
+function parseRoute(pathname: string): RouteState {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/') return { blade: 'inicio', expandedProjectId: null };
+
+  if (clean.startsWith('/proyectos/')) {
+    const slug = decodeURIComponent(clean.slice('/proyectos/'.length));
+    const found = PROJECTS.find((p) => p.slug === slug || p.id === slug);
+    return { blade: 'proyectos', expandedProjectId: found?.id ?? null };
+  }
+
+  switch (clean) {
+    case '/sobre-mi':
+      return { blade: 'sobre-mi', expandedProjectId: null };
+    case '/experiencia':
+      return { blade: 'experiencia', expandedProjectId: null };
+    case '/proyectos':
+      return { blade: 'proyectos', expandedProjectId: null };
+    case '/herramientas':
+    case '/arsenal':
+      return { blade: 'arsenal', expandedProjectId: null };
+    case '/github':
+      return { blade: 'github', expandedProjectId: null };
+    case '/conectar':
+      return { blade: 'conectar', expandedProjectId: null };
+    default:
+      return { blade: 'inicio', expandedProjectId: null };
+  }
+}
+
+function buildPath(blade: ConsoleBladeId, expandedProjectId: string | null): string {
+  if (blade === 'proyectos' && expandedProjectId) {
+    const proj = PROJECTS.find((p) => p.id === expandedProjectId);
+    if (proj) return `/proyectos/${proj.slug}`;
+  }
+  switch (blade) {
+    case 'inicio':
+      return '/';
+    case 'arsenal':
+      return '/herramientas';
+    default:
+      return `/${blade}`;
+  }
+}
 
 function ConsoleShell({
   theme,
@@ -39,27 +86,58 @@ function ConsoleShell({
   toggleTheme: () => void;
 }) {
   const { setPaletteId } = usePalette();
-  const [booted, setBooted] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    try {
-      return window.sessionStorage.getItem(BOOT_SESSION_KEY) === '1';
-    } catch {
-      return true;
-    }
-  });
+  const initialRoute = useMemo(
+    () =>
+      typeof window !== 'undefined'
+        ? parseRoute(window.location.pathname)
+        : { blade: 'inicio' as ConsoleBladeId, expandedProjectId: null },
+    [],
+  );
+
+  // Boot screen is optional so visitors land directly on the portfolio
+  const [bootOpen, setBootOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [activeBlade, setActiveBlade] = useState<ConsoleBladeId>('inicio');
+  const [activeBlade, setActiveBlade] = useState<ConsoleBladeId>(initialRoute.blade);
+  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(
+    initialRoute.expandedProjectId,
+  );
   const [homeIndex, setHomeIndex] = useState(0);
   const [careerIndex, setCareerIndex] = useState(2);
-  const [projectIndex, setProjectIndex] = useState(0);
+  const [projectIndex, setProjectIndex] = useState(() => {
+    if (!initialRoute.expandedProjectId) return 0;
+    const idx = PROJECTS.findIndex((p) => p.id === initialRoute.expandedProjectId);
+    return idx >= 0 ? idx : 0;
+  });
   const [arsenalIndex, setArsenalIndex] = useState(0);
   const [commandOpen, setCommandOpen] = useState(false);
   const [activeSandbox, setActiveSandbox] = useState<SandboxId | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const visitedBladesRef = useRef<Set<ConsoleBladeId>>(new Set(['inicio']));
+  const visitedBladesRef = useRef<Set<ConsoleBladeId>>(new Set([initialRoute.blade]));
   const [unlockedIds, setUnlockedIds] = useState<string[]>([]);
   const [toastAchievement, setToastAchievement] = useState<EngineeringAchievement | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  const syncUrl = useCallback((blade: ConsoleBladeId, projectId: string | null) => {
+    if (typeof window === 'undefined') return;
+    const nextPath = buildPath(blade, projectId);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({ blade, projectId }, '', nextPath);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseRoute(window.location.pathname);
+      setActiveBlade(next.blade);
+      setExpandedProjectId(next.expandedProjectId);
+      if (next.expandedProjectId) {
+        const idx = PROJECTS.findIndex((p) => p.id === next.expandedProjectId);
+        if (idx >= 0) setProjectIndex(idx);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const unlockAchievement = useCallback(
     (achId: string) => {
@@ -84,16 +162,6 @@ function ConsoleShell({
     ).reduce((sum, a) => sum + a.score, 0);
   }, [unlockedIds]);
 
-  const handleCompleteBoot = useCallback(() => {
-    playConsoleSound(soundEnabled, 'select');
-    setBooted(true);
-    try {
-      window.sessionStorage.setItem(BOOT_SESSION_KEY, '1');
-    } catch {
-      // Ignore storage restriction
-    }
-  }, [soundEnabled]);
-
   const handleSelectPalette = useCallback(
     (id: PaletteId) => {
       playConsoleSound(soundEnabled, 'focus');
@@ -107,13 +175,15 @@ function ConsoleShell({
     (blade: ConsoleBladeId) => {
       playConsoleSound(soundEnabled, 'blade');
       setActiveBlade(blade);
+      setExpandedProjectId(null);
+      syncUrl(blade, null);
       visitedBladesRef.current.add(blade);
       if (visitedBladesRef.current.size >= 3) {
         unlockAchievement('ach-explorer');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [soundEnabled, unlockAchievement],
+    [soundEnabled, unlockAchievement, syncUrl],
   );
 
   const handleOpenSandbox = useCallback(
@@ -125,13 +195,27 @@ function ConsoleShell({
     [soundEnabled, unlockAchievement],
   );
 
+  const handleExpandProject = useCallback(
+    (projectId: string | null) => {
+      playConsoleSound(soundEnabled, projectId ? 'select' : 'back');
+      setExpandedProjectId(projectId);
+      syncUrl('proyectos', projectId);
+    },
+    [soundEnabled, syncUrl],
+  );
+
   const handleOpenProjectById = useCallback(
     (projectId: string) => {
       const idx = PROJECTS.findIndex((p) => p.id === projectId);
       setProjectIndex(idx >= 0 ? idx : 0);
-      handleSelectBlade('proyectos');
+      playConsoleSound(soundEnabled, 'select');
+      setActiveBlade('proyectos');
+      setExpandedProjectId(projectId);
+      syncUrl('proyectos', projectId);
+      visitedBladesRef.current.add('proyectos');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [handleSelectBlade],
+    [soundEnabled, syncUrl],
   );
 
   const handleMoveFocus = useCallback(
@@ -156,31 +240,51 @@ function ConsoleShell({
       if (!tile) return;
       if (tile.sandboxId) {
         handleOpenSandbox(tile.sandboxId);
+      } else if (tile.projectId) {
+        handleOpenProjectById(tile.projectId);
       } else if (tile.actionBlade) {
         handleSelectBlade(tile.actionBlade);
       }
     } else if (activeBlade === 'proyectos') {
       const project = PROJECTS[projectIndex];
-      if (project?.sandboxId) {
-        handleOpenSandbox(project.sandboxId);
+      if (project) {
+        handleExpandProject(project.id);
       }
     }
-  }, [activeBlade, homeIndex, projectIndex, handleOpenSandbox, handleSelectBlade]);
+  }, [
+    activeBlade,
+    homeIndex,
+    projectIndex,
+    handleOpenSandbox,
+    handleOpenProjectById,
+    handleSelectBlade,
+    handleExpandProject,
+  ]);
 
   const handleBackAction = useCallback(() => {
     if (activeSandbox) {
       playConsoleSound(soundEnabled, 'back');
       setActiveSandbox(null);
+    } else if (expandedProjectId && activeBlade === 'proyectos') {
+      handleExpandProject(null);
     } else if (resumeOpen) {
       playConsoleSound(soundEnabled, 'back');
       setResumeOpen(false);
     } else if (commandOpen) {
       setCommandOpen(false);
     } else if (activeBlade !== 'inicio') {
-      playConsoleSound(soundEnabled, 'back');
-      setActiveBlade('inicio');
+      handleSelectBlade('inicio');
     }
-  }, [activeSandbox, resumeOpen, commandOpen, activeBlade, soundEnabled]);
+  }, [
+    activeSandbox,
+    expandedProjectId,
+    activeBlade,
+    handleExpandProject,
+    resumeOpen,
+    commandOpen,
+    handleSelectBlade,
+    soundEnabled,
+  ]);
 
   const { gamepadName } = useConsoleControls({
     activeBlade,
@@ -192,7 +296,7 @@ function ConsoleShell({
       playConsoleSound(soundEnabled, 'select');
       setResumeOpen((prev) => !prev);
     },
-    disabled: !booted || commandOpen || Boolean(activeSandbox) || resumeOpen,
+    disabled: bootOpen || commandOpen || Boolean(activeSandbox) || resumeOpen,
   });
 
   return (
@@ -207,7 +311,14 @@ function ConsoleShell({
         aria-hidden="true"
       />
 
-      {!booted && <BootScreen onComplete={handleCompleteBoot} />}
+      {bootOpen && (
+        <BootScreen
+          onComplete={() => {
+            playConsoleSound(soundEnabled, 'select');
+            setBootOpen(false);
+          }}
+        />
+      )}
 
       <div className={cn('relative z-10 flex flex-1 flex-col', resumeOpen && 'no-print')}>
         <ConsoleTopBar
@@ -229,6 +340,10 @@ function ConsoleShell({
           onOpenResume={() => {
             playConsoleSound(soundEnabled, 'select');
             setResumeOpen(true);
+          }}
+          onReplayBoot={() => {
+            playConsoleSound(soundEnabled, 'blade');
+            setBootOpen(true);
           }}
         />
 
@@ -252,6 +367,10 @@ function ConsoleShell({
                 onOpenResume={() => {
                   playConsoleSound(soundEnabled, 'select');
                   setResumeOpen(true);
+                }}
+                onReplayBoot={() => {
+                  playConsoleSound(soundEnabled, 'blade');
+                  setBootOpen(true);
                 }}
               />
             )}
@@ -283,6 +402,8 @@ function ConsoleShell({
                   playConsoleSound(soundEnabled, 'focus');
                   setProjectIndex(idx);
                 }}
+                expandedProjectId={expandedProjectId}
+                onExpandProject={handleExpandProject}
                 onOpenSandbox={handleOpenSandbox}
                 soundEnabled={soundEnabled}
               />

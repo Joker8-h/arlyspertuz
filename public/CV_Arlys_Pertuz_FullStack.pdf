@@ -1,0 +1,134 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 6340 >>
+stream
+0.145 0.388 0.922 rg 48 808 499 4 re f
+0.060 0.090 0.160 rg
+BT /F2 17 Tf 1 0 0 1 48 790 Tm (ARLYS ALFONSO PERTUZ VILLARREAL) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 10.5 Tf 1 0 0 1 48 772 Tm (Desarrollador Full Stack  |  Popay\341n, Cauca, Colombia \(UTC-5\)) Tj ET
+0.280 0.330 0.410 rg
+BT /F1 8.8 Tf 1 0 0 1 48 757 Tm (Email: arlisalfonsopertuzvillareal@gmail.com  |  GitHub: github.com/Joker8-h  |  Web: arlyspertuz.vercel.app) Tj ET
+0.280 0.330 0.410 rg
+BT /F1 8.8 Tf 1 0 0 1 48 744 Tm (LinkedIn: linkedin.com/in/arlys-alfonso-pertuz-villarreal-9735513bb) Tj ET
+0.8 w 0.820 0.850 0.900 RG 48 730 m 547 730 l S
+0.145 0.388 0.922 rg
+BT /F2 10.5 Tf 1 0 0 1 48 710 Tm (PERFIL PROFESIONAL) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.5 Tf 1 0 0 1 48 695 Tm (Desarrollador de software Full Stack Junior con experiencia pr\341ctica en aplicaciones web) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.5 Tf 1 0 0 1 48 682 Tm (empresariales. Trabajo con React, Next.js, TypeScript, Node.js, Express y Prisma ORM sobre) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.5 Tf 1 0 0 1 48 669 Tm (MySQL y PostgreSQL para construir interfaces responsivas, integrar APIs REST y desplegar) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.5 Tf 1 0 0 1 48 656 Tm (servicios en Docker. Disponible para trabajo remoto o presencial en Popay\341n mientras curso) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.5 Tf 1 0 0 1 48 643 Tm (Ingenier\355a de Sistemas en la UNAD.) Tj ET
+0.8 w 0.820 0.850 0.900 RG 48 622 m 547 622 l S
+0.145 0.388 0.922 rg
+BT /F2 10.5 Tf 1 0 0 1 48 602 Tm (EXPERIENCIA EN DESARROLLO DE SOFTWARE) Tj ET
+0.060 0.090 0.160 rg
+BT /F2 10 Tf 1 0 0 1 48 586 Tm (Desarrollador Full Stack \227 Fantas\355as y empresa asociada Trend) Tj ET
+0.280 0.330 0.410 rg
+BT /F1 8.8 Tf 1 0 0 1 412 586 Tm (May 2026 - Nov 2026 \(6 meses\)) Tj ET
+0.280 0.330 0.410 rg
+BT /F1 9 Tf 1 0 0 1 48 573 Tm (Contrato de aprendizaje \267 Etapa productiva SENA Regional Cauca) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.3 Tf 1 0 0 1 52 558 Tm (- Analic\351 requerimientos y desarroll\351 m\363dulos web para Fantas\355as y su empresa asociada) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.3 Tf 1 0 0 1 52 545 Tm (Trend.) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.3 Tf 1 0 0 1 52 532 Tm (- Constru\355 interfaces responsivas en React / Next.js + TypeScript e integr\351 APIs REST.) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.3 Tf 1 0 0 1 52 519 Tm (- Trabaj\351 con bases de datos MySQL y PostgreSQL, flujos de WhatsApp Cloud API y pasarela) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.3 Tf 1 0 0 1 52 506 Tm (Wompi.) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.3 Tf 1 0 0 1 52 493 Tm (- Contribu\355 en aplicaciones web para el sector hotelero, comercio y restaurantes.) Tj ET
+0.8 w 0.820 0.850 0.900 RG 48 472 m 547 472 l S
+0.145 0.388 0.922 rg
+BT /F2 10.5 Tf 1 0 0 1 48 452 Tm (PROYECTOS DESTACADOS \(REPOSITORIOS PUBLICOS Y EN VIVO\)) Tj ET
+0.060 0.090 0.160 rg
+BT /F2 9.8 Tf 1 0 0 1 48 436 Tm (DomiFlex & MOVIFLEXX \(Movilidad y Domicilios\)) Tj ET
+0.145 0.388 0.922 rg
+BT /F1 8.4 Tf 1 0 0 1 48 424 Tm (arlyspertuz.vercel.app/proyectos/domiflex  |  React, Node.js, Express, Prisma, Android Java, OSRM, OpenCV) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 412 Tm (Plataforma distribuida en 5 repositorios p\372blicos. Constru\355 el panel web con mapas Leaflet, la) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 400 Tm (API REST en Node/Express/Prisma, la app m\363vil Android y la integraci\363n con motor de rutas OSRM) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 388 Tm (Colombia y verificaci\363n facial en Python.) Tj ET
+0.060 0.090 0.160 rg
+BT /F2 9.8 Tf 1 0 0 1 48 371 Tm (TREND AI \(Automatizaci\363n Multi-Tenant & WhatsApp\)) Tj ET
+0.145 0.388 0.922 rg
+BT /F1 8.4 Tf 1 0 0 1 48 359 Tm (arlyspertuz.vercel.app/proyectos/trend-ai  |  Next.js, TypeScript, Go, PostgreSQL, WhatsApp API, Wompi) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 347 Tm (Centraliza reservas y cobros por WhatsApp para negocios. Implement\351 vistas del panel web en) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 335 Tm (Next.js + TypeScript, formularios validados e integraci\363n con webhooks de mensajer\355a y pagos.) Tj ET
+0.060 0.090 0.160 rg
+BT /F2 9.8 Tf 1 0 0 1 48 318 Tm (Detecci\363n de Placas & Visi\363n Artificial) Tj ET
+0.145 0.388 0.922 rg
+BT /F1 8.4 Tf 1 0 0 1 48 306 Tm (arlyspertuz.vercel.app/proyectos/deteccion-placas  |  Python, YOLOv11, OpenCV, WebRTC, Flask, Docker) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 294 Tm (Pipeline en Python para detectar veh\355culos, recortar placas con YOLOv11, aplicar filtros en) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 282 Tm (OpenCV y emitir resultados mediante API Flask contenerizada en Docker.) Tj ET
+0.060 0.090 0.160 rg
+BT /F2 9.8 Tf 1 0 0 1 48 265 Tm (Nexora \(nyvora\) & Polla Mundialista) Tj ET
+0.145 0.388 0.922 rg
+BT /F1 8.4 Tf 1 0 0 1 48 253 Tm (github.com/Joker8-h/nyvora  |  Next.js 15, NestJS, Prisma, PostgreSQL, Playwright) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 241 Tm (Sistema modular de gesti\363n empresarial y plataforma web con autenticaci\363n, roles, consultas) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9 Tf 1 0 0 1 48 229 Tm (Prisma y pruebas automatizadas E2E.) Tj ET
+0.8 w 0.820 0.850 0.900 RG 48 208 m 547 208 l S
+0.145 0.388 0.922 rg
+BT /F2 10.5 Tf 1 0 0 1 48 190 Tm (FORMACI\323N ACAD\311MICA) Tj ET
+0.060 0.090 0.160 rg
+BT /F1 9.3 Tf 1 0 0 1 48 175 Tm (- Ingenier\355a de Sistemas \(En curso, 1.er semestre finalizado\) \227 UNAD \(A distancia\)) Tj ET
+0.060 0.090 0.160 rg
+BT /F1 9.3 Tf 1 0 0 1 48 162 Tm (- Tecn\363logo en An\341lisis y Desarrollo de Software \(2024 - 2026\) \227 SENA Regional Cauca) Tj ET
+0.060 0.090 0.160 rg
+BT /F1 9.3 Tf 1 0 0 1 48 149 Tm (- Bachiller Acad\351mico \(2023\) \227 I. E. Ni\361o Jes\372s de Praga, Popay\341n) Tj ET
+0.8 w 0.820 0.850 0.900 RG 48 131 m 547 131 l S
+0.145 0.388 0.922 rg
+BT /F2 10.5 Tf 1 0 0 1 48 113 Tm (HERRAMIENTAS Y TECNOLOG\315AS) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.2 Tf 1 0 0 1 48 98 Tm (Frontend y M\363vil: React, Next.js, TypeScript, Tailwind CSS, Vite, Android \(Java\).) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.2 Tf 1 0 0 1 48 85 Tm (Backend y Datos: Node.js, Express, NestJS, Python \(Flask/FastAPI\), Go \(b\341sico\), Prisma ORM, MySQL, PostgreSQL.) Tj ET
+0.150 0.200 0.280 rg
+BT /F1 9.2 Tf 1 0 0 1 48 72 Tm (Calidad y Despliegue: Git, GitHub, Docker, Playwright, Cypress, Zod, Vercel.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+6848
+%%EOF

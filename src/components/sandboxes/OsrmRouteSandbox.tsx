@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { MapPin, Navigation, RotateCcw } from 'lucide-react';
+import { Check, MapPin, Navigation, Plus, RotateCcw } from 'lucide-react';
 import { usePalette } from '@/hooks/usePalette';
 import { cn, playTactileClick } from '@/lib/utils';
 
@@ -14,9 +14,9 @@ interface Waypoint {
 }
 
 const WAYPOINTS: Waypoint[] = [
-  { id: 'hub', name: 'Hub Centro Popayán', lat: 2.4448, lng: -76.6147, x: 18, y: 52, fixed: true },
+  { id: 'hub', name: 'Hub Centro Popayán', lat: 2.4448, lng: -76.6147, x: 16, y: 52, fixed: true },
   { id: 'norte', name: 'Campanario Norte', lat: 2.4591, lng: -76.5982, x: 46, y: 20 },
-  { id: 'unicauca', name: 'Sector Tulcán', lat: 2.4465, lng: -76.6012, x: 40, y: 56 },
+  { id: 'unicauca', name: 'Sector Tulcán', lat: 2.4465, lng: -76.6012, x: 40, y: 58 },
   { id: 'terminal', name: 'Terminal / Terraplaza', lat: 2.4782, lng: -76.5844, x: 76, y: 24 },
   { id: 'sur', name: 'Zona Industrial Sur', lat: 2.4312, lng: -76.6251, x: 64, y: 80 },
   { id: 'occidente', name: 'Variante Occidente', lat: 2.4518, lng: -76.6345, x: 84, y: 54 },
@@ -77,7 +77,7 @@ export function OsrmRouteSandbox({ soundEnabled }: { soundEnabled: boolean }) {
       <div className="space-y-4 lg:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs text-muted-foreground">
-            Haz clic en las paradas urbanas para recalcular la ruta estimada.
+            Toca un marcador numerado o la lista de paradas para recalcular la ruta.
           </div>
           <button
             type="button"
@@ -92,7 +92,11 @@ export function OsrmRouteSandbox({ soundEnabled }: { soundEnabled: boolean }) {
           </button>
         </div>
 
-        <div className="relative h-72 w-full overflow-hidden rounded-lg border border-border bg-background bg-engineering-grid">
+        <div className="relative h-60 w-full overflow-hidden rounded-lg border border-border bg-background bg-engineering-grid sm:h-68">
+          <div className="pointer-events-none absolute top-2.5 left-3 font-mono text-[10px] text-muted-foreground">
+            POPAYÁN · GRAFO OSRM MLD
+          </div>
+
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full"
             viewBox="0 0 100 100"
@@ -110,7 +114,7 @@ export function OsrmRouteSandbox({ soundEnabled }: { soundEnabled: boolean }) {
                   x2={next.x}
                   y2={next.y}
                   stroke={accentHex}
-                  strokeWidth={0.85}
+                  strokeWidth={0.9}
                   strokeDasharray="2 1.2"
                 />
               );
@@ -126,26 +130,76 @@ export function OsrmRouteSandbox({ soundEnabled }: { soundEnabled: boolean }) {
                 type="button"
                 onClick={() => toggleWaypoint(wp)}
                 style={{ left: `${wp.x}%`, top: `${wp.y}%` }}
+                aria-label={`${wp.name}${active ? ` (parada #${orderIdx + 1})` : ' (disponible)'}`}
+                title={wp.name}
                 className={cn(
-                  'absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border px-2.5 py-1.5 text-left transition-all duration-200 active:scale-[0.98]',
+                  'absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-all duration-200 active:scale-[0.95]',
                   active
-                    ? 'border-accent bg-card text-foreground'
-                    : 'border-border bg-card/70 text-muted-foreground hover:border-foreground/40',
+                    ? 'z-10 border-accent bg-accent text-accent-foreground'
+                    : 'border-border bg-card text-muted-foreground hover:border-accent/60 hover:text-foreground',
                 )}
               >
-                <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium">
-                  <MapPin
-                    className={cn('h-3 w-3', active ? 'text-accent' : 'text-muted-foreground')}
-                    strokeWidth={1.5}
-                  />
-                  <span className="whitespace-nowrap">
-                    {active ? `#${orderIdx + 1} ` : ''}
-                    {wp.name}
-                  </span>
-                </div>
+                {active ? orderIdx + 1 : '+'}
               </button>
             );
           })}
+        </div>
+
+        <div>
+          <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            Paradas disponibles ({orderedRoute.length} activas)
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {WAYPOINTS.map((wp) => {
+              const orderIdx = orderedRoute.findIndex((r) => r.id === wp.id);
+              const active = orderIdx !== -1;
+              return (
+                <button
+                  key={wp.id}
+                  type="button"
+                  onClick={() => toggleWaypoint(wp)}
+                  disabled={wp.fixed}
+                  className={cn(
+                    'flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs transition-colors',
+                    active
+                      ? 'border-accent/60 bg-accent/10 text-foreground'
+                      : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground',
+                    wp.fixed && 'cursor-default',
+                  )}
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span
+                      className={cn(
+                        'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold',
+                        active
+                          ? 'bg-accent text-accent-foreground'
+                          : 'border border-border bg-background text-muted-foreground',
+                      )}
+                    >
+                      {active ? orderIdx + 1 : <Plus className="h-3 w-3" strokeWidth={1.5} />}
+                    </span>
+                    <span className="truncate font-medium">{wp.name}</span>
+                  </span>
+
+                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted-foreground">
+                    {wp.fixed ? (
+                      <>
+                        <MapPin className="h-3 w-3 text-accent" strokeWidth={1.5} />
+                        <span>Origen</span>
+                      </>
+                    ) : active ? (
+                      <>
+                        <Check className="h-3 w-3 text-accent" strokeWidth={1.5} />
+                        <span>En ruta</span>
+                      </>
+                    ) : (
+                      <span>Añadir</span>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

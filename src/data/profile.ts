@@ -25,6 +25,7 @@ export const DEVELOPER_PROFILE = {
   githubUrl: 'https://github.com/Joker8-h',
   linkedinUrl: 'https://www.linkedin.com/in/arlys-alfonso-pertuz-villarreal-9735513bb/',
   avatarUrl: 'https://avatars.githubusercontent.com/u/180974199?v=4',
+  cvUrl: '/CV_Arlys_Pertuz_FullStack.pdf',
   metrics: [
     { label: 'Experiencia profesional', value: '6 meses', detail: 'Fantasías & Trend' },
     { label: 'Repos públicos', value: '44', detail: 'github.com/Joker8-h' },

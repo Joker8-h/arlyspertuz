@@ -7,6 +7,15 @@ export type ProjectCategory =
 
 export type SandboxId = 'osrm-routing' | 'vision-yolo' | 'whatsapp-agent';
 
+export type ProjectPreviewKind =
+  | 'domiflex'
+  | 'trend'
+  | 'plates'
+  | 'nyvora'
+  | 'bot'
+  | 'quantbot'
+  | 'commerce';
+
 export interface ProjectLink {
   label: string;
   url: string;
@@ -14,6 +23,9 @@ export interface ProjectLink {
 
 export interface ProjectItem {
   id: string;
+  slug: string;
+  featured?: boolean;
+  previewKind: ProjectPreviewKind;
   title: string;
   subtitle: string;
   category: Exclude<ProjectCategory, 'Todos'>;
@@ -22,6 +34,9 @@ export interface ProjectItem {
   visibility: 'Público' | 'Repositorio Privado' | 'Ecosistema Mixto';
   cover: { code: string };
   summary: string;
+  problemSolved: string;
+  myContribution: string;
+  howItWorks: string;
   architectureNotes: string[];
   metrics: Array<{ label: string; value: string }>;
   stack: string[];
@@ -59,43 +74,25 @@ export interface ArchitectureTopology {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'trend-ai',
-    title: 'TREND AI — Plataforma Multi-Tenant & WhatsApp',
-    subtitle: 'Desarrollado durante la etapa productiva en Fantasías & Trend',
-    category: 'SaaS & AI',
-    year: '2026',
-    status: 'Proyecto empresarial',
-    visibility: 'Repositorio Privado',
-    cover: { code: 'TR' },
-    summary:
-      'Plataforma web empresarial en la que participé durante mi etapa productiva en Fantasías y su empresa asociada Trend: interfaces web en Next.js, integración de APIs REST, bases de datos y automatización por WhatsApp.',
-    architectureNotes: [
-      'Interfaces web en Next.js App Router + TypeScript + Tailwind CSS y componentes shadcn/ui.',
-      'Backend con servicios en Go y PostgreSQL para aislamiento por organización y agenda.',
-      'Flujos conectados a WhatsApp Cloud API y pasarela de pagos Wompi.',
-    ],
-    metrics: [
-      { label: 'Empresa', value: 'Fantasías / Trend' },
-      { label: 'Duración', value: '6 meses' },
-      { label: 'Código', value: 'Repo privado' },
-    ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Go', 'PostgreSQL', 'WhatsApp API', 'Wompi'],
-    links: [],
-    privateRepos: ['TREND'],
-    sandboxId: 'whatsapp-agent',
-    sandboxLabel: 'Simular Agente WhatsApp',
-  },
-  {
     id: 'domiflex-ecosystem',
+    slug: 'domiflex',
+    featured: true,
+    previewKind: 'domiflex',
     title: 'DomiFlex & MOVIFLEXX — Movilidad y Domicilios',
-    subtitle: 'Web en React, Backend Express/Prisma, app Android, OSRM y API Facial',
+    subtitle: 'Panel web React, API Node/Express/Prisma, app Android, motor OSRM y API Facial',
     category: 'Sistemas Distribuidos',
     year: '2026',
     status: '5 repos públicos',
     visibility: 'Público',
     cover: { code: 'DF' },
     summary:
-      'Ecosistema de movilidad y entregas urbanas dividido en 5 repositorios públicos: cliente web en React 18, backend en Node.js/Express/Prisma, app móvil Android en Java, nodo OSRM con mapa de Colombia y API facial en Python.',
+      'Ecosistema de domicilios y entregas urbanas en 5 repositorios públicos: panel web en React 18, backend en Node.js/Express/Prisma, app Android en Java (MOVIFLEXX), motor de rutas OSRM para Colombia y API facial en Python.',
+    problemSolved:
+      'Coordina solicitudes de envío, asignación de repartidores cercanos y cálculo real de distancia/tiempo urbano sin depender de tarifas externas por cada ruta.',
+    myContribution:
+      'Construí los módulos web en React + Leaflet, la API REST con Node.js, Express y Prisma ORM, la aplicación móvil Android en Java y la integración con OSRM Colombia y verificación facial en Python/OpenCV.',
+    howItWorks:
+      'El cliente crea un pedido en web o Android; el backend calcula distancia y ETA consultando el nodo OSRM, verifica identidad en OpenCV y transmite el estado por Socket.io en tiempo real.',
     architectureNotes: [
       'domiflex-web y domiflex-backend conectados por API REST y Socket.io con mapas Leaflet.',
       'domiflex-osrm empaqueta OSRM con algoritmo MLD sobre el grafo vial de Colombia.',
@@ -118,39 +115,61 @@ export const PROJECTS: ProjectItem[] = [
     sandboxLabel: 'Simular Ruta OSRM',
   },
   {
-    id: 'nyvora-os',
-    title: 'Nexora (nyvora) — Sistema de Gestión Modular',
-    subtitle: 'Monorepo con Next.js 15, NestJS, Prisma ORM y asistente Nova',
+    id: 'trend-ai',
+    slug: 'trend-ai',
+    featured: true,
+    previewKind: 'trend',
+    title: 'TREND AI — Plataforma Multi-Tenant & WhatsApp',
+    subtitle: 'Desarrollado durante mi etapa productiva en Fantasías & Trend (6 meses)',
     category: 'SaaS & AI',
     year: '2026',
-    status: 'Repo público',
-    visibility: 'Público',
-    cover: { code: 'NX' },
+    status: 'Proyecto empresarial',
+    visibility: 'Repositorio Privado',
+    cover: { code: 'TR' },
     summary:
-      'Plataforma de gestión empresarial modular que integra módulos de CRM, ventas, inventario, finanzas y talento humano con un asistente conversacional conectado a OpenAI API.',
+      'Plataforma web empresarial en la que participé durante mi etapa productiva en Fantasías y su empresa asociada Trend: interfaces web en Next.js, integración de APIs REST, bases de datos y automatización por WhatsApp.',
+    problemSolved:
+      'Centraliza reservas, atención automática de clientes por WhatsApp y generación de enlaces de pago para comercios que antes gestionaban citas y cobros de forma manual.',
+    myContribution:
+      'Analicé requerimientos con el equipo y desarrollé interfaces administrativas en Next.js + TypeScript, formularios con validación, consumo de APIs REST y consultas con bases de datos PostgreSQL.',
+    howItWorks:
+      'El usuario escribe por WhatsApp; el webhook procesa la intención, consulta disponibilidad por comercio en PostgreSQL, responde automáticamente y genera enlace de pago Wompi.',
     architectureNotes: [
-      'Monorepo organizado con Next.js 15 + Tailwind + shadcn/ui en frontend y NestJS en backend.',
-      'Persistencia relacional con PostgreSQL y Prisma ORM.',
+      'Interfaces web en Next.js App Router + TypeScript + Tailwind CSS y componentes shadcn/ui.',
+      'Backend con servicios en Go y PostgreSQL para aislamiento por organización y agenda.',
+      'Flujos conectados a WhatsApp Cloud API y pasarela de pagos Wompi.',
     ],
     metrics: [
-      { label: 'Frontend', value: 'Next.js 15' },
-      { label: 'Backend', value: 'NestJS' },
-      { label: 'ORM', value: 'Prisma' },
+      { label: 'Empresa', value: 'Fantasías / Trend' },
+      { label: 'Duración', value: '6 meses' },
+      { label: 'Código', value: 'Repo privado' },
     ],
-    stack: ['Next.js 15', 'React', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'OpenAI'],
-    links: [{ label: 'nyvora', url: 'https://github.com/Joker8-h/nyvora' }],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Go', 'PostgreSQL', 'WhatsApp API', 'Wompi'],
+    links: [],
+    privateRepos: ['TREND'],
+    sandboxId: 'whatsapp-agent',
+    sandboxLabel: 'Simular Agente WhatsApp',
   },
   {
     id: 'vision-yolo-pipeline',
-    title: 'Visión Artificial — Detección y Lectura de Placas',
-    subtitle: 'YOLOv11, procesamiento de imágenes con OpenCV y video WebRTC',
+    slug: 'deteccion-placas',
+    featured: true,
+    previewKind: 'plates',
+    title: 'Detección de placas y Visión Artificial',
+    subtitle: 'YOLOv11, procesamiento de imagen con OpenCV y video WebRTC en Docker',
     category: 'Computer Vision',
     year: '2026',
     status: '3 repos públicos',
     visibility: 'Público',
     cover: { code: 'CV' },
     summary:
-      'Conjunto de repositorios en Python orientados a detección de objetos y reconocimiento de placas vehiculares combinando YOLOv11, OpenCV, Flask y streaming WebRTC en contenedores Docker.',
+      'Repositorios en Python orientados a detección vehicular y lectura automática de placas combinando YOLOv11, filtros de normalización en OpenCV, streaming WebRTC y servicios Flask/FastAPI en Docker.',
+    problemSolved:
+      'Automatiza la detección de vehículos y extracción de texto de placas desde video en vivo para control de acceso y monitoreo sin digitación manual.',
+    myContribution:
+      'Implementé el pipeline de detección con YOLOv11, el preprocesamiento de contraste y umbralización en OpenCV para aislar la placa, y los endpoints Flask/FastAPI contenerizados en Docker.',
+    howItWorks:
+      'La cámara envía fotogramas por WebRTC; YOLOv11 ubica el vehículo y su placa (ROI), OpenCV aplica filtros de nitidez/contraste y el módulo OCR devuelve la matrícula detectada con su porcentaje de confianza.',
     architectureNotes: [
       'Detección de región de interés con YOLOv11 y filtros de normalización en OpenCV.',
       'Empaquetado en Docker junto a un servicio complementario para optimización de rutas.',
@@ -170,7 +189,40 @@ export const PROJECTS: ProjectItem[] = [
     sandboxLabel: 'Abrir Inspector YOLOv11',
   },
   {
+    id: 'nyvora-os',
+    slug: 'nyvora',
+    previewKind: 'nyvora',
+    title: 'Nexora (nyvora) — Sistema de Gestión Modular',
+    subtitle: 'Monorepo con Next.js 15, NestJS, Prisma ORM y asistente Nova',
+    category: 'SaaS & AI',
+    year: '2026',
+    status: 'Repo público',
+    visibility: 'Público',
+    cover: { code: 'NX' },
+    summary:
+      'Plataforma de gestión empresarial modular que integra módulos de CRM, ventas, inventario, finanzas y talento humano con un asistente conversacional conectado a OpenAI API.',
+    problemSolved:
+      'Unifica en una sola arquitectura modular la operación administrativa de pymes que normalmente trabajan con hojas de cálculo dispersas.',
+    myContribution:
+      'Estructuré el monorepo Next.js 15 + NestJS, modelé el esquema relacional en PostgreSQL con Prisma ORM y diseñé la interfaz modular con Tailwind CSS y shadcn/ui.',
+    howItWorks:
+      'Cada área (CRM, ventas, inventario y finanzas) opera sobre módulos NestJS desacoplados conectados a PostgreSQL y consultables desde el panel web o mediante el asistente Nova.',
+    architectureNotes: [
+      'Monorepo organizado con Next.js 15 + Tailwind + shadcn/ui en frontend y NestJS en backend.',
+      'Persistencia relacional con PostgreSQL y Prisma ORM.',
+    ],
+    metrics: [
+      { label: 'Frontend', value: 'Next.js 15' },
+      { label: 'Backend', value: 'NestJS' },
+      { label: 'ORM', value: 'Prisma' },
+    ],
+    stack: ['Next.js 15', 'React', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'OpenAI'],
+    links: [{ label: 'nyvora', url: 'https://github.com/Joker8-h/nyvora' }],
+  },
+  {
     id: 'bot-whatsapp-fitzone',
+    slug: 'bot-whatsapp',
+    previewKind: 'bot',
     title: 'BOT-WHATSAPP & Fitzone Gestión',
     subtitle: 'Automatización de atención por WhatsApp y gestión de gimnasios',
     category: 'SaaS & AI',
@@ -180,6 +232,12 @@ export const PROJECTS: ProjectItem[] = [
     cover: { code: 'BW' },
     summary:
       'Arquitectura frontend + backend con Node.js, Express y Docker Compose para bots de atención por WhatsApp, y sistema web Fitzone en TypeScript para gestión de miembros y mensualidades.',
+    problemSolved:
+      'Automatiza respuestas frecuentes en canales de WhatsApp y digitaliza el control de membresías, vencimientos y pagos en gimnasios locales.',
+    myContribution:
+      'Separé el servicio webhook en Node.js/Express del panel de administración web en Docker Compose, y desarrollé Fitzone completo en React + TypeScript con persistencia SQLite.',
+    howItWorks:
+      'El administrador define flujos y plantillas desde el panel web; la API en Node.js recibe mensajes entrantes, responde al instante y registra movimientos de clientes.',
     architectureNotes: [
       'BOT-WHATSAPP separa API en Node.js y panel web orquestados con docker-compose.yml.',
       'fitzone-gim-gestion integra cliente React/TypeScript con servidor Express y SQLite.',
@@ -199,6 +257,8 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'quantbot-engine',
+    slug: 'quantbot',
+    previewKind: 'quantbot',
     title: 'QuantBot — Backtesting y Gestión de Riesgo',
     subtitle: 'Proyecto en Python para estrategias, métricas y simulaciones',
     category: 'Quant & Commerce',
@@ -208,6 +268,12 @@ export const PROJECTS: ProjectItem[] = [
     cover: { code: 'QB' },
     summary:
       'Proyecto personal en Python con módulos de indicadores, backtesting, validación Walk-Forward, simulación Monte Carlo y pruebas con Pytest dentro de contenedores Docker.',
+    problemSolved:
+      'Permite evaluar reglas cuantitativas y exposición al riesgo sobre series históricas antes de arriesgar capital en estrategias reales.',
+    myContribution:
+      'Programé los módulos de indicadores técnicos, el motor de backtesting con validación Walk-Forward y simulación Monte Carlo, junto con la suite de pruebas en Pytest.',
+    howItWorks:
+      'El usuario carga datos históricos y parámetros de riesgo; el motor ejecuta simulaciones paso a paso y calcula métricas como drawdown, retorno y estabilidad estadística.',
     architectureNotes: [
       'Separación modular entre recolección de datos, estrategia, métricas y backend/frontend.',
       'Suite de pruebas unitarias con Pytest para verificar cálculo de riesgo.',
@@ -222,6 +288,8 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'commerce-platforms',
+    slug: 'comercio-hoteles',
+    previewKind: 'commerce',
     title: 'Fantasías, Hotel Aramí, MACHOXXX & Polla Mundialista',
     subtitle: 'Aplicaciones comerciales, hotelería y plataforma web con Prisma',
     category: 'Quant & Commerce',
@@ -231,6 +299,12 @@ export const PROJECTS: ProjectItem[] = [
     cover: { code: 'CM' },
     summary:
       'Proyectos web enfocados en comercio y reservas: contribuciones en aplicaciones para Fantasías, hoteles y restaurantes durante la etapa productiva, además del repo público Polla Mundialista en Next.js + Prisma.',
+    problemSolved:
+      'Brinda presencia web, catálogos administrables y flujo de reservas o pronósticos con control de usuarios y validación de datos.',
+    myContribution:
+      'Construí vistas responsivas en Next.js/React + TypeScript, validaciones de formularios, manejo de roles con Prisma/PostgreSQL y pruebas E2E con Playwright en Polla Mundialista.',
+    howItWorks:
+      'Los visitantes exploran habitaciones, productos o marcadores desde web o móvil, envían reservas o registros validados y los administradores gestionan estados desde el panel.',
     architectureNotes: [
       'Construcción de interfaces responsivas, manejo de roles, formularios validados y conexión con pasarelas de pago.',
       'Polla Mundialista usa Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma y Playwright.',
@@ -238,7 +312,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'Stack Web', value: 'Next.js + Prisma' },
       { label: 'Sector', value: 'Comercio & Hoteles' },
-      { label: 'Público', value: '1 repo + 3 priv.' },
+      { label: 'Público', value: '2 repos + 3 priv.' },
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Playwright'],
     links: [

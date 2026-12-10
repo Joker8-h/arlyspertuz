@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, FileText, Mail, MapPin, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin, Send } from 'lucide-react';
 import { DEVELOPER_PROFILE } from '@/data/profile';
 import { contactBriefSchema, type ContactBriefInput } from '@/lib/schemas';
 import { cn } from '@/lib/utils';
@@ -99,7 +99,7 @@ export function ConnectBlade({ onOpenResume }: { onOpenResume: () => void }) {
             )}
           </button>
 
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <a
               href={DEVELOPER_PROFILE.githubUrl}
               target="_blank"
@@ -117,6 +117,14 @@ export function ConnectBlade({ onOpenResume }: { onOpenResume: () => void }) {
             >
               <span>LinkedIn</span>
               <ArrowUpRight className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
+            </a>
+            <a
+              href={DEVELOPER_PROFILE.cvUrl}
+              download="CV_Arlys_Pertuz_FullStack.pdf"
+              className="flex items-center justify-between rounded-xl border border-accent/50 bg-accent/10 px-3.5 py-2.5 text-sm font-medium text-foreground hover:bg-accent/15"
+            >
+              <span>PDF</span>
+              <Download className="h-4 w-4 text-accent" strokeWidth={1.5} />
             </a>
             <button
               type="button"

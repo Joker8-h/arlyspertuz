@@ -38,7 +38,7 @@ export function PalettePicker({ theme, onToggleTheme, onSelectPalette }: Palette
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-3 text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
+        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground sm:h-10 sm:gap-2 sm:px-3 sm:text-sm"
         aria-label="Selector de paleta y tema"
         aria-expanded={open}
         title="Cambiar colores del tema"
