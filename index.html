@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arlys Pertuz — Desarrollador Full Stack</title>
+    <meta
+      name="description"
+      content="Portafolio interactivo de Arlys Alfonso Pertuz Villarreal. Desarrollador Full Stack Junior con experiencia práctica en React, Next.js, TypeScript, Node.js, Express y Prisma."
+    />
+    <meta property="og:title" content="Arlys Pertuz — Desarrollador Full Stack" />
+    <meta
+      property="og:description"
+      content="Interfaces web en React y Next.js, APIs REST en Node.js y Express, bases de datos con Prisma y proyectos en GitHub."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('arlysos-theme-v3');
+          var isDark = storedTheme === 'dark';
+          var root = document.documentElement;
+          if (isDark) {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var palettes = {
+            cobalto: { light: ['#2563EB', '#FFFFFF'], dark: ['#60A5FA', '#0F172A'] },
+            naranja: { light: ['#EA580C', '#FFFFFF'], dark: ['#FB923C', '#0F172A'] },
+            oceano: { light: ['#0284C7', '#FFFFFF'], dark: ['#38BDF8', '#0F172A'] },
+            carmesi: { light: ['#E11D48', '#FFFFFF'], dark: ['#FB7185', '#0F172A'] }
+          };
+          var pKey = localStorage.getItem('arlysos-palette-v3');
+          var p = palettes[pKey] || palettes.cobalto;
+          var pair = isDark ? p.dark : p.light;
+          root.style.setProperty('--signal-accent', pair[0]);
+          root.style.setProperty('--signal-accent-fg', pair[1]);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground antialiased selection:bg-accent/20 selection:text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-background: var(--bg-background);
+  --color-foreground: var(--text-foreground);
+  --color-card: var(--bg-card);
+  --color-muted: var(--bg-muted);
+  --color-muted-foreground: var(--text-muted);
+  --color-border: var(--border-hairline);
+  --color-accent: var(--signal-accent);
+  --color-accent-foreground: var(--signal-accent-fg);
+}
+
+:root {
+  --bg-background: #F6F8FB;
+  --text-foreground: #0F172A;
+  --bg-card: #FFFFFF;
+  --bg-muted: #EEF2F6;
+  --text-muted: #475569;
+  --border-hairline: rgba(15, 23, 42, 0.10);
+  --signal-accent: #2563EB;
+  --signal-accent-fg: #FFFFFF;
+  --grid-line: rgba(15, 23, 42, 0.04);
+}
+
+.dark {
+  --bg-background: #1E2430;
+  --text-foreground: #F8FAFC;
+  --bg-card: #262D3B;
+  --bg-muted: #30394A;
+  --text-muted: #CBD5E1;
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --signal-accent: #60A5FA;
+  --signal-accent-fg: #0F172A;
+  --grid-line: rgba(255, 255, 255, 0.04);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-background);
+    color: var(--text-foreground);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: var(--border-hairline);
+  }
+}
+
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hairline-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0F172A !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
